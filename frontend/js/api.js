@@ -125,6 +125,12 @@ const MindTraceAPI = (() => {
     };
   };
 
+  const sendChatMessage = (message, history = []) =>
+    requestJson("/chat", {
+      method: "POST",
+      body: JSON.stringify({ message, history }),
+    });
+
   return {
     API_BASE_URL,
     buildPredictionPayload,
@@ -133,5 +139,6 @@ const MindTraceAPI = (() => {
     fetchPlatforms,
     normalizePredictionScore,
     submitPrediction,
+    sendChatMessage,
   };
 })();

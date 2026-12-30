@@ -11,6 +11,9 @@ from schema.prediction_response import PredictionResponse, build_prediction_resp
 from schema.user_input import Student_info
 import logging
 
+from backend.chat_service import ChatProviderError, generate_local_reply
+from schema.chat import ChatRequest, ChatResponse
+
 app = FastAPI()
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 
@@ -63,6 +66,24 @@ def predict_addiction_score(data: Student_info):
         logger.exception("Prediction failed.")
 
         raise HTTPException(status_code=500, detail="Internal Server Error") from e
+
+
+@app.post("/chat", response_model = ChatResponse)
+async def chat(data: ChatRequest) -> ChatResponse:
+    try:
+        reply, model_name = await generate_local_reply(data)
+        return ChatResponse(
+            reply = reply,
+            provider = "ollama",
+            model = model_name,
+        )
+    
+    except ChatProviderError as error:
+        logger.warning("Local chat provider unavailable: %s", error)
+        raise HTTPException(
+            status_code = 503,
+            detail = str(error),
+        ) from error
 
 
 app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")

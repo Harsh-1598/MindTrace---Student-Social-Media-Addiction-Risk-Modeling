@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindTrace | AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body class="app-body" data-page="assistant">
+  <div class="app-bg-grid"></div>
+
+  <header class="topbar">
+    <a class="brand" href="./predictor.html">
+      <span class="brand-mark">M</span>
+      <div>
+        <strong>MindTrace</strong>
+        <small>Addiction Risk Predictor</small>
+      </div>
+    </a>
+
+    <nav class="nav-links">
+      <a href="./predictor.html" data-nav="predictor">Predictor</a>
+      <a href="./dashboard.html" data-nav="dashboard">Dashboard</a>
+      <a href="./assistant.html" data-nav="assistant">AI Assistant</a>
+    </nav>
+
+    <div class="profile-menu">
+      <button class="profile-trigger" type="button" aria-expanded="false">
+        <span class="avatar">MT</span>
+        <span class="profile-copy">
+          <strong id="profile-name">Guest User</strong>
+          <small>Workspace</small>
+        </span>
+        <span class="arrow">&#9662;</span>
+      </button>
+      <div class="profile-dropdown">
+        <button class="dropdown-item" type="button" data-action="notice">Accuracy Notice</button>
+        <button class="dropdown-item" type="button" data-action="logout">Log Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="page-intro">
+      <span class="eyebrow">AI Assistant</span>
+      <h1>Ask about digital wellbeing.</h1>
+      <p>
+        Get general information about social media habits, sleep, stress,
+        and digital wellbeing.
+      </p>
+    </section>
+
+    <section class="glass-card assistant-card">
+      <div
+        id="chat-messages"
+        class="assistant-messages"
+        aria-live="polite"
+        aria-label="Conversation"
+      >
+        <p class="assistant-bubble">
+          Hi! I can share general information about digital wellbeing.
+          What would you like to ask?
+        </p>
+      </div>
+
+      <div class="status-banner status-neutral" id="assistant-status" aria-live="polite">
+        Your conversation is held in this page for now.
+      </div>
+
+      <form class="assistant-form" id="assistant-form">
+        <label for="assistant-message">Your question</label>
+        <textarea
+          id="assistant-message"
+          name="message"
+          rows="3"
+          maxlength="4000"
+          placeholder="Ask about sleep, stress, screen time, or social media habits..."
+          required
+        ></textarea>
+        <button class="primary-btn" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="./js/api.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/assistant.js"></script>
+</body>
+</html>
