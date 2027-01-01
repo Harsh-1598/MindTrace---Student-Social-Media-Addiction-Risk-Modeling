@@ -348,6 +348,13 @@
           createdAt: new Date().toISOString(),
           score: predictionResult.score,
           label: predictionResult.label,
+          input: predictionResult.payloadSent,
+          prediction: {
+            score: predictionResult.score,
+            label: predictionResult.label,
+            summary: predictionResult.summary,
+            modelVersion: predictionResult.rawResponse.model_version,
+          },
           country: String(formData.get("country") || ""),
           platform: String(formData.get("platform") || ""),
         });

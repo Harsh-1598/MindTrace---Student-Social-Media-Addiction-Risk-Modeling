@@ -125,10 +125,18 @@ const MindTraceAPI = (() => {
     };
   };
 
-  const sendChatMessage = (message, history = []) =>
+  const sendChatMessage = (
+    message,
+    history = [],
+    predictionContext = null
+  ) =>
     requestJson("/chat", {
       method: "POST",
-      body: JSON.stringify({ message, history }),
+      body: JSON.stringify({
+        message,
+        history,
+        prediction_context: predictionContext,
+      }),
     });
 
   return {
